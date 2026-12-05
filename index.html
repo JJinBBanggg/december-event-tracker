@@ -1556,11 +1556,11 @@
   });
 
   /* ── boot ── */
+  buildCal();
+  render();
   if(!canStore){
     fineExtra.textContent = '이 브라우저에서는 저장이 막혀 있어요 · 일반 사파리 창에서 열어 주세요';
   }
-  buildCal();
-  render();
 })();
 </script>
 </body>
