@@ -796,19 +796,19 @@
   <header class="hero">
     <div class="eyebrow">DEC 2026 · LUCKY TICKET BOARD</div>
     <h1>12월 이벤트<br><em>당첨 트래커</em></h1>
-    <p class="sub">응모해 둔 <b id="subCount">31</b>장의 티켓이에요. 발표가 나면 티켓 오른쪽 스탬프를 눌러 표시해 두세요.</p>
-    <div class="serial" id="serial">NO.031</div>
+    <p class="sub">응모해 둔 <b id="subCount">37</b>장의 티켓이에요. 발표가 나면 티켓 오른쪽 스탬프를 눌러 표시해 두세요.</p>
+    <div class="serial" id="serial">NO.037</div>
 
     <div class="cut"></div>
 
     <div class="stats">
       <div class="stat">
         <span class="k">전체 응모</span>
-        <span class="v" id="vTotal">31<small>건</small></span>
+        <span class="v" id="vTotal">37<small>건</small></span>
       </div>
       <div class="stat">
         <span class="k">발표 대기</span>
-        <span class="v" id="vWait">31<small>건</small></span>
+        <span class="v" id="vWait">37<small>건</small></span>
       </div>
       <div class="stat s-win">
         <span class="k">당첨 🎉</span>
@@ -838,7 +838,7 @@
 
   <div class="listhead">
     <h2 id="listTitle">발표일 빠른 순</h2>
-    <span class="cnt" id="listCount">31장</span>
+    <span class="cnt" id="listCount">37장</span>
   </div>
 
   <main class="list" id="list"></main>
@@ -968,7 +968,13 @@
     {id:'baekho',     org:'국민체육진흥공단',             name:'2027 백호돌이 캘린더 나눔',                          prize:'2027 백호돌이 달력 100명',             dl:'2026-12-16', an:'2026-12-23'},
     {id:'kdca',       org:'질병관리청',                   name:'아프지마TV 「승관 오네요 ON-AIR 6회」 구독+댓글',    prize:'커피 쿠폰 100명',                      dl:'2026-12-14', an:'2026-12-21'},
     {id:'munhwabi',   org:'문화비 소득공제',              name:'「득 보는 경제이야기」 감상평 이벤트',               prize:'네이버페이 5천원 100명',               dl:'2026-12-18', an:'2026-12-22'},
-    {id:'mvotingai',  org:'서울시 엠보팅',                name:'AI 악용 위험 시민의견 설문조사',                     prize:'커피 기프티콘 100명',                  dl:'2026-12-16', an:'2026-12-23', anNote:'잠정'}
+    {id:'mvotingai',  org:'서울시 엠보팅',                name:'AI 악용 위험 시민의견 설문조사',                     prize:'커피 기프티콘 100명',                  dl:'2026-12-16', an:'2026-12-23', anNote:'잠정'},
+    {id:'jejuinolda', org:'제주문화예술종합포털',          name:"'제주인놀다' 이용자 만족도 조사",                    prize:'CU 모바일 금액권 5,000원 400명',       dl:null, dlNote:'선착순 400명 소진 시', an:null, anNote:'선착순 지급'},
+    {id:'seoul10daum',org:'서울특별시·다음',               name:'2026 서울시 10대 뉴스 공익캠페인',                  prize:'BBQ 치킨+콜라 50명 · 투썸 아메리카노 300명', dl:'2026-12-18', an:'2026-12-24', anNote:'오전 11시'},
+    {id:'yangpyeong', org:'양평군',                        name:"'스마트 양평톡톡' 만족도 조사",                      prize:'네이버페이 1만원 300명 · 우수답변 3만원 30명', dl:'2026-12-20', an:null, anNote:'공지 링크 확인'},
+    {id:'suncheon',   org:'순천시',                        name:'2026 SNS 공식채널 만족도 조사',                      prize:'네이버페이 1만원 250명',               dl:'2026-12-22', an:null, anNote:'추첨 후 문자 안내'},
+    {id:'artelib',    org:'아르떼라이브러리',              name:'디지털도서관 개편 만족도 조사',                      prize:'메가커피 100명 · 네이버페이 5천원 50명 · 1만원 15명', dl:'2026-12-18', an:'2026-12-22'},
+    {id:'goesan',     org:'괴산군',                        name:'SNS 최고 콘텐츠 투표',                               prize:'모바일 기프티콘 5천원 100명',          dl:'2026-12-14', an:'2026-12-21'}
   ];
 
   var ICON = {
@@ -1172,7 +1178,8 @@
         '<h3 class="name">' + esc(e.name) + '</h3>' +
         (e.prize ? '<p class="prize">' + TICKET_ICON + '<span>' + esc(e.prize) + '</span></p>' : '') +
         '<div class="dates">' +
-          (e.dl ? '<span>마감 <b>' + fmt(e.dl) + '</b></span><span class="sep"></span>' : '') +
+          (e.dl ? '<span>마감 <b>' + fmt(e.dl) + '</b></span><span class="sep"></span>'
+                : (e.dlNote ? '<span>마감 <b>' + esc(e.dlNote) + '</b></span><span class="sep"></span>' : '')) +
           '<span>발표 <b>' + anTxt + '</b></span>' +
         '</div>' +
       '</div>' +
@@ -1440,7 +1447,7 @@
     $('dOrg').textContent = e.org || '직접 추가한 이벤트';
     $('dName').textContent = e.name;
     $('dPrize').innerHTML = e.prize ? (TICKET_ICON + '<span>' + esc(e.prize) + '</span>') : '<span style="color:var(--muted)">경품 미기재</span>';
-    $('dDl').textContent = e.dl ? fmtLong(e.dl) : '미기재';
+    $('dDl').textContent = e.dl ? fmtLong(e.dl) : (e.dlNote || '미기재');
     $('dAn').textContent = e.an ? (fmtLong(e.an) + (e.anNote ? ' · ' + e.anNote : '')) : (e.anNote || '미기재');
     if(e.custom && e.createdAt){
       var d = new Date(e.createdAt);
