@@ -796,19 +796,19 @@
   <header class="hero">
     <div class="eyebrow">DEC 2026 · LUCKY TICKET BOARD</div>
     <h1>12월 이벤트<br><em>당첨 트래커</em></h1>
-    <p class="sub">응모해 둔 <b id="subCount">48</b>장의 티켓이에요. 발표가 나면 티켓 오른쪽 스탬프를 눌러 표시해 두세요.</p>
-    <div class="serial" id="serial">NO.048</div>
+    <p class="sub">응모해 둔 <b id="subCount">80</b>장의 티켓이에요. 발표가 나면 티켓 오른쪽 스탬프를 눌러 표시해 두세요.</p>
+    <div class="serial" id="serial">NO.080</div>
 
     <div class="cut"></div>
 
     <div class="stats">
       <div class="stat">
         <span class="k">전체 응모</span>
-        <span class="v" id="vTotal">48<small>건</small></span>
+        <span class="v" id="vTotal">80<small>건</small></span>
       </div>
       <div class="stat">
         <span class="k">발표 대기</span>
-        <span class="v" id="vWait">48<small>건</small></span>
+        <span class="v" id="vWait">78<small>건</small></span>
       </div>
       <div class="stat s-win">
         <span class="k">당첨 🎉</span>
@@ -838,7 +838,7 @@
 
   <div class="listhead">
     <h2 id="listTitle">발표일 빠른 순</h2>
-    <span class="cnt" id="listCount">48장</span>
+    <span class="cnt" id="listCount">80장</span>
   </div>
 
   <main class="list" id="list"></main>
@@ -936,6 +936,8 @@
   var P = 'et:';
   var LABELS = {waiting:'대기중', won:'당첨', missed:'미당첨'};
   var CYCLE = ['waiting','won','missed'];
+  /* 이미 결과가 확정된 이벤트의 기본 상태 — localStorage에 저장된 값이 있으면 그 값이 우선 */
+  var DEFAULT_ST = {govsns:'missed', dbpromy:'missed'};
 
   var BASE = [
     {id:'fsq',        org:'식품안전정보원',              name:"'이력제품 찾아보자!' 식품이력 퀴즈",              prize:'아이스 아메리카노 100명',            dl:'2026-12-14', an:'2026-12-18'},
@@ -985,7 +987,39 @@
     {id:'kotsa',      org:'한국교통안전공단',              name:'화물차 최고속도제한 스티커 인식도 조사',            prize:'커피 쿠폰 100명',                      dl:'2026-12-14', an:'2026-12-21'},
     {id:'thesmagi',   org:'써마지 유튜브',                 name:'광고 영상 감상평 이벤트',                           prize:'투썸 떠먹는아이스크림+아메리카노R 300명', dl:'2026-12-21', an:'2026-12-28'},
     {id:'govsns',     org:'문화체육관광부 국민소통실',      name:'2026 정부 디지털 소통 활동 온라인 평가',            prize:'디지털 온누리상품권 3만원 50명 · 커피 450명', dl:'2026-12-13', an:'2026-12-17'},
-    {id:'gyeyang',    org:'인천 계양구',                   name:'관광 활성화 설문 이벤트',                           prize:'네이버페이 1만원 100명 · 투썸 200명',  dl:'2026-12-16', an:null, anNote:'미정'}
+    {id:'gyeyang',    org:'인천 계양구',                   name:'관광 활성화 설문 이벤트',                           prize:'네이버페이 1만원 100명 · 투썸 200명',  dl:'2026-12-16', an:null, anNote:'미정'},
+    {id:'hf',         org:'한국주택금융공사',              name:'규제개선 대표사례 확인 설문',                       prize:'편의점 모바일 상품권 3,000원권 300명', dl:'2026-12-17', an:'2026-12-31'},
+    {id:'dbpromy',    org:'DB손해보험',                    name:'2026 프로미 연말 카드 보내기 캠페인',               prize:'파리바게뜨 케이크 · 신세계/배민 1만원 · 프로미 우산 · 메가커피 · GS25 1,000원 등', dl:'2026-12-31', an:'2027-01-08', anNote:'즉석당첨'},
+    {id:'dongnae',    org:'부산 동래구',                   name:'평생학습 교육수요 및 정책 설문',                    prize:'커피 기프티콘 300명',                 dl:'2026-12-24', an:'2027-01-04'},
+    {id:'sakyeon',    org:'사학연금',                      name:'2026년도 홍보성과측정 종합 설문',                   prize:'기프티콘 300명',                      dl:'2026-12-16', an:'2026-12-22'},
+    {id:'seoulnight', org:'서울특별시',                    name:'「오늘밤 서울은」 밤마실 추천 이벤트',              prize:'치킨 상품권 10명 · 투썸 아메리카노 150명', dl:'2026-12-31', an:'2027-01-08'},
+    {id:'thesool',    org:'더술닷컴',                      name:'2026 채널 이용자 만족도 조사',                      prize:'네이버페이 120명',                   dl:null, dlNote:'기간 미상', an:'2026-12-21'},
+    {id:'nhcard',     org:'NH농협카드',                    name:'유튜브 구독·좋아요·댓글 이벤트',                    prize:'스타벅스 아이스 아메리카노 100명',    dl:'2026-12-24', an:'2026-12-31'},
+    {id:'busanfacvote',org:'부산시설공단',                 name:'적극행정 우수사례 시민투표',                        prize:'모바일 커피쿠폰 100명',               dl:'2026-12-16', an:'2026-12-23'},
+    {id:'haatz',      org:'하츠',                          name:'유튜브 구독 이벤트',                                prize:'스팀청소기 3명 · 커피머신 3명 · 신세계상품권 5천원 94명', dl:'2026-12-20', an:'2026-12-25'},
+    {id:'jeonbuk',    org:'전북특별자치도',                name:'온라인 홍보채널 만족도 설문',                       prize:'투썸플레이스 1만원권 100명',          dl:'2026-12-16', an:'2026-12-23'},
+    {id:'daegudonggu',org:'대구 동구',                     name:'2026 동구 SNS 성적표를 부탁해 만족도 조사',         prize:'스타벅스 커피 기프티콘 100명',        dl:'2026-12-16', an:'2026-12-17'},
+    {id:'josa',       org:'조세심판원',                    name:'2026 우수심판례 투표',                              prize:'네이버페이 1만원 100명 · 교보문고 기프트카드 5만원 10명', dl:'2026-12-17', an:null, anNote:'1주일 이내'},
+    {id:'ypnews',     org:'양평군',                        name:'군정홍보 설문',                                     prize:'모바일 편의점 상품권 1만원권 200명',  dl:'2026-12-18', an:'2026-12-23'},
+    {id:'kcpi',       org:'한국영유아보육교육진흥원',      name:'개정 어린이집 평가제 만족도 설문',                  prize:'커피 기프티콘 300명',                 dl:'2026-12-22', an:'2026-12-30'},
+    {id:'namwon',     org:'남원시',                        name:'남원IC 명칭 변경 시민 의견 설문',                   prize:'다이소 모바일 금액권 5천원 55명 · 메가커피 HOT 아메리카노 100명', dl:'2026-12-21', an:'2026-12-24'},
+    {id:'togetheschool',org:'함께학교',                    name:'2026 함께학교 이용자 만족도 조사',                  prize:'기프티콘 5천원권 100명',              dl:'2026-12-21', an:'2026-12-22'},
+    {id:'seoulmetro', org:'서울교통공사',                  name:'배려석 설문',                                       prize:'올리브영 5천원 50명',                 dl:'2026-12-20', an:null, anNote:'미기재'},
+    {id:'epilab_insta',org:'농정원',                       name:'인스타그램 EPIS LAB 만족도 조사',                   prize:'파리바게뜨 케이크 5명 · 네이버페이 1천원 300명', dl:'2026-12-21', an:null, anNote:'종료 후 추첨'},
+    {id:'epilab_fb',  org:'농정원',                        name:'페이스북 EPIS ZIP 만족도 조사',                     prize:'햄버거 30명 · 네이버페이 300명',      dl:'2026-12-20', an:null, anNote:'종료 후 추첨'},
+    {id:'kmrb',       org:'영상물등급위원회',              name:'「우리 가족 미디어 서약」 캠페인 설문',             prize:'네이버페이 1만원 206명',              dl:'2026-12-17', an:null, anNote:'종료 후 추첨'},
+    {id:'gangnamcf',  org:'강남문화재단',                  name:'12월 홍보 이벤트 만족도 조사',                      prize:'네이버페이 127명',                    dl:'2026-12-27', an:null, anNote:'개별 안내'},
+    {id:'restylene',  org:'레스틸렌',                      name:'「나답게 당당하게」 차주영 이벤트',                 prize:'그랜드하얏트 숙박권 1명 · 할리스 아메리카노 100명', dl:'2026-12-27', an:'2027-01-04', anNote:'개별 문자'},
+    {id:'korad2',     org:'한국원자력환경공단',            name:'2026년 2차 누리집 만족도 조사',                     prize:'투썸플레이스 아메리카노 100명',       dl:'2026-12-19', an:null, anNote:'종료 후 추첨'},
+    {id:'acetf',      org:'ACE ETF',                       name:'미국AI TOP6 Plus 초성 퀴즈',                        prize:'경품 100명 (상세 미기재)',            dl:null, dlNote:'기간 미상', an:'2027-01-07'},
+    {id:'anseong',    org:'안성시',                        name:'2026년 안성을 빛낸 10대 뉴스 투표',                 prize:'네이버페이 1만원 100명',              dl:'2026-12-20', an:null, anNote:'미기재'},
+    {id:'ggcouncil',  org:'경기도의회',                    name:'홈페이지 만족도 설문조사',                          prize:'커피 기프티콘 100명',                 dl:'2026-12-18', an:null, anNote:'종료 후 추첨'},
+    {id:'natc',       org:'농어업·농어촌특별위원회',       name:'2026 SNS 활동 만족도 조사',                         prize:'커피 1만원권 50명',                   dl:'2026-12-16', an:null, anNote:'미기재'},
+    {id:'sse',        org:'사회연대경제',                  name:'사회연대경제 능력고사 퀴즈',                        prize:'치킨 기프티콘 20명 · 투썸플레이스 커피 100명', dl:'2026-12-20', an:'2026-12-24'},
+    {id:'jeongeup',   org:'정읍시정신건강복지센터',        name:'12월 가로세로 낱말퀴즈',                            prize:'맥도날드 불고기버거 세트 100명',      dl:'2026-12-18', an:'2026-12-21'},
+    {id:'mpb',        org:'기획예산처',                    name:'2026 정책 MVP 우수 정책 3개 투표',                  prize:'커피쿠폰 2만원 상당 100명',           dl:'2026-12-24', an:'2026-12-30'},
+    {id:'mmca',       org:'국립현대미술관',                name:'2026 나만의 전시 어워즈',                           prize:'다이소 3천원권 100명',                dl:'2027-01-10', an:'2027-01-13'},
+    {id:'sh',         org:'서울주택도시개발공사',          name:'SH 청렴일보 도전! 시민 팩트체커 퀴즈',              prize:'메가커피 카페라떼 기프티콘 100명',    dl:'2026-12-24', an:null, anNote:'공고 미표기'}
   ];
 
   var ICON = {
@@ -1015,7 +1049,7 @@
   function getStatus(id){
     if(Object.prototype.hasOwnProperty.call(statusCache, id)) return statusCache[id];
     var v = lsGet(P + 'status:' + id);
-    if(CYCLE.indexOf(v) < 0) v = 'waiting';
+    if(CYCLE.indexOf(v) < 0) v = DEFAULT_ST[id] || 'waiting';
     statusCache[id] = v;
     return v;
   }
